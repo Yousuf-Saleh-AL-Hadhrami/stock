@@ -1,0 +1,9 @@
+
+
+Migrations: 
+
+- php artisan make:migration create_users_table --create=users 
+- php artisan make:migration add_age_to_users_table --table=users
+- php artisan make:migration change_age_from_users_table --table=users change() method 
+- php artisan make:migration drop_column_from_users_table --table=users
+
