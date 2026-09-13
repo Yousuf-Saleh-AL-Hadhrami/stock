@@ -116,7 +116,7 @@
 
                 <div class="card-tools">
 
-                @can('warehouses-create')
+                @can('warehouses.create')
 
                     <a href="{{ route('warehouses.create') }}" class="btn btn-info btn-sm">
 
