@@ -13,6 +13,9 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WareHouseController;
+use App\Models\DeviceReport;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
 
@@ -304,6 +307,18 @@ Route::get(
     'device-return-forms/{deviceReturnForm}/pdf',
     [DeviceReturnFormController::class, 'pdf']
 )->name('device_return_forms.pdf');
+
+
+Route::get('/reports', function () {
+    $reports = collect(Cache::store('file')->get('devices', []))
+        ->map(fn ($d) => (object) array_merge($d, [
+            'updated_at' => Carbon::createFromTimestamp($d['updated_at']),
+        ]))
+        ->sortByDesc('updated_at')
+        ->values();
+
+    return view('reports', compact('reports'));
+});
 
 
  

@@ -54,6 +54,16 @@ class User extends Authenticatable
         ];
     }
 
+    public function getNameAttribute()
+{
+    return trim(implode(' ', array_filter([
+        $this->fname,
+        $this->sname,
+        $this->lname,
+        $this->tname,
+    ])));
+}
+
      public function roles()
     {
         return $this->belongsToMany(Role::class, 'role_user', 'user_id', 'role_id');

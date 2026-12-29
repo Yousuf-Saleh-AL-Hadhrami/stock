@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Device extends Model
 {
@@ -15,24 +17,54 @@ class Device extends Model
         'notes',
     ];
 
-    /*
-    |--------------------------------------------------------------------------
-    | Relationships
-    |--------------------------------------------------------------------------
-    */
-
     // الجهاز يتبع موديل واحد
     public function model()
     {
         return $this->belongsTo(DeviceModel::class, 'device_model_id');
     }
 
-   
-    /*
-    |--------------------------------------------------------------------------
-    | Helpers
-    |--------------------------------------------------------------------------
-    */
+    // جميع تقارير الجهاز
+    public function reports(): HasMany
+    {
+        return $this->hasMany(DeviceReport::class);
+    }
+
+    // أحدث تقرير للجهاز
+    public function latestReport(): HasOne
+    {
+        return $this->hasOne(DeviceReport::class)->latestOfMany();
+    }
+
+    // طلبات فحص الجهاز
+    public function scanRequests(): HasMany
+    {
+        return $this->hasMany(ScanRequest::class);
+    }
+
+    // جميع حركات الجهاز
+    public function movements()
+    {
+        return $this->hasMany(DeviceMovement::class);
+    }
+
+    // آخر حركة للجهاز
+    public function latestMovement()
+    {
+        return $this->hasOne(DeviceMovement::class)
+            ->latestOfMany('moved_at');
+    }
+
+    // اسم الجهاز
+    protected function name(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                return ($this->model->name ?? 'Unknown')
+                    . ' - ' .
+                    ($this->serial_number ?? 'No SN');
+            }
+        );
+    }
 
     public function isActive()
     {
@@ -53,42 +85,4 @@ class Device extends Model
     {
         return $this->status === 'lost';
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Device Name
-    |--------------------------------------------------------------------------
-    */
-
-    protected function name(): Attribute
-    {
-        return Attribute::make(
-            get: function () {
-                return ($this->model->name ?? 'Unknown')
-                    . ' - ' .
-                    ($this->serial_number ?? 'No SN');
-            }
-        );
-    }
-
-
-    /*
-|--------------------------------------------------------------------------
-| Relationships
-|--------------------------------------------------------------------------
-*/
-
-// جميع حركات الجهاز
-public function movements()
-{
-    return $this->hasMany(DeviceMovement::class);
-}
-
-// آخر حركة للجهاز
-public function latestMovement()
-{
-    return $this->hasOne(DeviceMovement::class)
-        ->latestOfMany('moved_at');
-}
-
 }

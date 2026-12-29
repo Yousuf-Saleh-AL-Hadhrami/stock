@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Events\UpdateDeviceOrder;
 use App\Models\CustodyForm;
 use App\Models\Department;
-use App\Models\DeviceOrder;
 use App\Models\DeviceType;
 use App\Models\Section;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;

@@ -67,13 +67,13 @@ class RoleSeeder extends Seeder
                 'username' => 'admin',
             ],
             [
-                'fname' => 'هلال',
+                'fname' => 'يوسف',
 
-                'sname' => 'محمد',
+                'sname' => 'صالح',
 
-                'lname' => 'حمد',
+                'lname' => 'عيسى',
 
-                'tname' => 'المحروقي',
+                'tname' => 'الحضرمي',
 
                 'email' => 'admin@example.com',
 

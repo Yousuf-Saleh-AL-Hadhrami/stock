@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+
+    // ... الموجود سابقاً
+
+    'agent' => ['token' => env('AGENT_TOKEN')],
+
+
+
 ];

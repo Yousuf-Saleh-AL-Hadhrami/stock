@@ -13,6 +13,10 @@ class DeviceModel extends Model
         'description',
         'created_at',
         'updated_at',
+        'agent_uuid',
+'agent_token_hash',
+'hostname',
+
     ];
 
     // DeviceModel → DeviceType
